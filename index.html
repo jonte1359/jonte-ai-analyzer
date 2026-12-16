@@ -1,18 +1,231 @@
-JONTE AI ANALYZER
-Intelligent Deriv Market Analysis
-ACCOUNT MODE
-DEMO MODE
-MARKET
-Volatility 100 (1s)
-Symbol: 1HZ100V
-AI TRADING SIGNAL
-WAIT
-CONFIDENCE
-0%
-CONNECTION STATUS
-NOT CONNECTED
-CONNECT TO DERIV
-TRADING MODE
-MANUAL ONLY
-Automatic trading: DISABLED
-Jonte AI Analyzer 1
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>Jonte AI Analyzer 1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#f5f7fb;font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;padding:16px 0}
+h1{color:#28d7a0;margin:0 0 7px;font-size:25px}
+.sub,.muted{color:#9aabc0}
+.card{background:#111f31;border:1px solid #263a51;border-radius:15px;padding:17px;margin:13px 0}
+.label{font-size:12px;color:#9aabc0;letter-spacing:.5px}
+.value{font-size:25px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+.green{color:#28d7a0}
+.yellow{color:#f5c451}
+.red{color:#ff7777}
+.signal{text-align:center;padding:22px}
+.signal h2{font-size:38px;margin:12px 0;color:#f5c451}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#0b1726;padding:12px;border-radius:10px}
+.metric strong{display:block;font-size:18px;margin-top:6px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#20c997;color:#06131c;font-size:15px;font-weight:700;margin-top:12px}
+button.secondary{background:#263a51;color:#fff}
+.notice{font-size:12px;line-height:1.5;color:#b8c6d8}
+footer{text-align:center;color:#71839a;font-size:12px;margin:24px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>JONTE AI ANALYZER</h1>
+  <div class="sub">V4 Advanced Signal Engine</div>
+</header>
+
+<div class="card">
+  <div class="label">ACCOUNT MODE</div>
+  <div class="value green">DEMO MODE</div>
+  <div class="notice">Real-money trading is not enabled in this build.</div>
+</div>
+
+<div class="card">
+  <div class="label">MARKET</div>
+  <div class="value">Volatility 100 (1s)</div>
+  <div class="muted">Symbol: 1HZ100V</div>
+</div>
+
+<div class="card signal">
+  <div class="label">V4 SIGNAL</div>
+  <h2 id="signal">WAIT</h2>
+  <div class="label">RULE-BASED SCORE</div>
+  <div class="value" id="confidence">0%</div>
+  <div class="muted" id="reason">Waiting for at least 35 market prices.</div>
+</div>
+
+<div class="card">
+  <div class="label">MARKET CONNECTION</div>
+  <div class="value yellow" id="connection">NOT CONNECTED</div>
+  <div class="notice">Live Deriv price connection will be added in the next step. No prices are being invented or simulated.</div>
+</div>
+
+<div class="card">
+  <div class="label">V4 INDICATORS</div>
+  <div class="grid" style="margin-top:12px">
+    <div class="metric"><span class="label">RSI 14</span><strong id="rsi">—</strong></div>
+    <div class="metric"><span class="label">MACD</span><strong id="macd">—</strong></div>
+    <div class="metric"><span class="label">MOMENTUM UP</span><strong id="up">—</strong></div>
+    <div class="metric"><span class="label">MOMENTUM DOWN</span><strong id="down">—</strong></div>
+    <div class="metric"><span class="label">BOLLINGER UPPER</span><strong id="upper">—</strong></div>
+    <div class="metric"><span class="label">BOLLINGER MIDDLE</span><strong id="middle">—</strong></div>
+    <div class="metric"><span class="label">BOLLINGER LOWER</span><strong id="lower">—</strong></div>
+    <div class="metric"><span class="label">PRICE</span><strong id="price">—</strong></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="label">TRADING CONTROLS</div>
+  <div class="value">MANUAL ONLY</div>
+  <div class="notice">Automatic trading: DISABLED by default. Manual and automatic DEMO/REAL execution will only be added after the signal engine and secure account connection are tested. This version cannot place trades.</div>
+</div>
+
+<div class="card">
+  <div class="label">ENGINE CONFIGURATION</div>
+  <div class="notice">
+    Minimum score: 70%<br>
+    Prediction duration: 5 ticks<br>
+    Momentum period: 7 ticks<br>
+    Minimum history: 35 prices<br>
+    Indicators: EMA 12/26, Wilder RSI 14, MACD and Bollinger Bands
+  </div>
+</div>
+
+<footer>Jonte AI Analyzer 1 · V4 engine port<br>Signals are analytical outputs, not guaranteed outcomes.</footer>
+
+<script>
+"use strict";
+
+// JavaScript port of the user's supplied Jonte V4 signal logic.
+// This function does not connect to an account or execute trades.
+const V4_MIN_CONFIDENCE = 70;
+const V4_DURATION_TICKS = 5;
+const V4_MOMENTUM_PERIOD = 7;
+
+function v4Analyze(values) {
+  values = Array.from(values, Number);
+  if (values.length < 35 || values.some(v => !Number.isFinite(v))) {
+    return { direction: "WAIT", score: 0, indicators: { Reason: "Collecting prices" } };
+  }
+
+  function calculateEma(data, period) {
+    let ema = data.slice(0, period).reduce((a,b) => a+b, 0) / period;
+    const alpha = 2 / (period + 1);
+    for (let i = period; i < data.length; i++) {
+      ema = alpha * data[i] + (1 - alpha) * ema;
+    }
+    return ema;
+  }
+
+  const price = values[values.length - 1];
+  const recent = values.slice(-20);
+  const middle = recent.reduce((a,b) => a+b, 0) / 20;
+  const variance = recent.reduce((sum,x) => sum + (x-middle)**2, 0) / 20;
+  const deviation = Math.sqrt(variance);
+  const upper = middle + 2 * deviation;
+  const lower = middle - 2 * deviation;
+
+  const macd = calculateEma(values, 12) - calculateEma(values, 26);
+
+  const changes = [];
+  for (let i = 1; i < values.length; i++) changes.push(values[i] - values[i-1]);
+  const gains = changes.map(x => Math.max(x, 0));
+  const losses = changes.map(x => Math.max(-x, 0));
+
+  let avgGain = gains.slice(0,14).reduce((a,b)=>a+b,0) / 14;
+  let avgLoss = losses.slice(0,14).reduce((a,b)=>a+b,0) / 14;
+  for (let i = 14; i < changes.length; i++) {
+    avgGain = (avgGain * 13 + gains[i]) / 14;
+    avgLoss = (avgLoss * 13 + losses[i]) / 14;
+  }
+
+  let rsi;
+  if (avgLoss === 0) rsi = avgGain > 0 ? 100 : 50;
+  else rsi = 100 - (100 / (1 + avgGain / avgLoss));
+
+  const momentum = changes.slice(-V4_MOMENTUM_PERIOD);
+  const up = momentum.filter(x => x > 0).length;
+  const down = momentum.filter(x => x < 0).length;
+
+  const highChecks = [
+    macd > 0,
+    price > middle,
+    rsi > 50 && rsi < 70,
+    price < upper,
+    up >= 4
+  ];
+  const lowChecks = [
+    macd < 0,
+    price < middle,
+    rsi > 30 && rsi < 50,
+    price > lower,
+    down >= 4
+  ];
+
+  const highScore = highChecks.filter(Boolean).length;
+  const lowScore = lowChecks.filter(Boolean).length;
+  let direction = "WAIT";
+  let score = 0;
+  const reasons = [];
+
+  if (highScore >= 4 && macd > 0 && up >= 4) {
+    direction = "HIGH";
+    score = Math.min(90, 55 + highScore * 8);
+  } else if (lowScore >= 4 && macd < 0 && down >= 4) {
+    direction = "LOW";
+    score = Math.min(90, 55 + lowScore * 8);
+  } else {
+    if (macd === 0) reasons.push("MACD neutral");
+    if (up < 4 && down < 4) reasons.push("Weak momentum");
+    if (highScore < 4 && lowScore < 4) reasons.push("Insufficient indicator agreement");
+  }
+
+  const indicators = {
+    RSI: Number(rsi.toFixed(2)),
+    MACD: Number(macd.toFixed(5)),
+    "Momentum Up": up,
+    "Momentum Down": down,
+    Upper: Number(upper.toFixed(2)),
+    Middle: Number(middle.toFixed(2)),
+    Lower: Number(lower.toFixed(2)),
+    "High Score": highScore,
+    "Low Score": lowScore,
+    Reason: reasons.length ? reasons.join(", ") : "Conditions aligned"
+  };
+
+  if (score < V4_MIN_CONFIDENCE) return { direction: "WAIT", score: 0, indicators };
+  return { direction, score, indicators };
+}
+
+// Called by the live tick handler when the Deriv feed is integrated.
+function updateV4Display(prices) {
+  const result = v4Analyze(prices);
+  const last = prices.length ? Number(prices[prices.length - 1]) : null;
+  document.getElementById("signal").textContent = result.direction;
+  document.getElementById("confidence").textContent = result.score + "%";
+  document.getElementById("reason").textContent = result.indicators.Reason || "Collecting prices";
+  const ids = {
+    rsi: "RSI", macd: "MACD", up: "Momentum Up", down: "Momentum Down",
+    upper: "Upper", middle: "Middle", lower: "Lower"
+  };
+  for (const [id,key] of Object.entries(ids)) {
+    document.getElementById(id).textContent =
+      result.indicators[key] === undefined ? "—" : result.indicators[key];
+  }
+  document.getElementById("price").textContent = last === null ? "—" : last;
+  return result;
+}
+
+// Expose only the analysis functions for the next integration step.
+window.JonteV4 = {
+  analyze: v4Analyze,
+  updateDisplay: updateV4Display,
+  settings: {
+    minConfidence: V4_MIN_CONFIDENCE,
+    durationTicks: V4_DURATION_TICKS,
+    momentumPeriod: V4_MOMENTUM_PERIOD
+  }
+};
+</script>
+</body>
+</html>
