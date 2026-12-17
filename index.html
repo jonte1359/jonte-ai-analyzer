@@ -55,7 +55,12 @@ footer{text-align:center;color:#71839a;font-size:12px;margin:24px 0}
   <div class="muted" id="reason">Waiting for at least 35 market prices.</div>
 </div>
 
-<div class="card">
+  <div class="card">
+  <div class="label">DERIV LIVE CONNECTION</div>
+  <button id="connectBtn" onclick="connectDeriv()">CONNECT DEMO</button>
+  <button class="secondary" id="disconnectBtn" onclick="disconnectDeriv()" disabled>DISCONNECT</button>
+  <div class="notice" id="feedStatus">Ready to connect to live market prices.</div>
+  </div><div class="card">
   <div class="label">MARKET CONNECTION</div>
   <div class="value yellow" id="connection">NOT CONNECTED</div>
   <div class="notice">Live Deriv price connection will be added in the next step. No prices are being invented or simulated.</div>
