@@ -63,7 +63,7 @@ footer{text-align:center;color:#71839a;font-size:12px;margin:24px 0}
   </div><div class="card">
   <div class="label">MARKET CONNECTION</div>
   <div class="value yellow" id="connection">NOT CONNECTED</div>
-  <div class="notice">Live Deriv price connection will be added in the next step. No prices are being invented or simulated.</div>
+    <div class="notice">Displays the status of the live Deriv market price feed. No trades are placed.</div>                                                       
 </div>
 
 <div class="card">
@@ -232,6 +232,92 @@ window.JonteV4 = {
     momentumPeriod: V4_MOMENTUM_PERIOD
   }
 };
+  
+let derivSocket = null;
+let v4LivePrices = [];
+
+function connectDeriv() {
+  if (derivSocket && derivSocket.readyState === WebSocket.OPEN) {
+    return;
+  }
+
+  const appId = "35aw5b1ewGtOPF41XHib8";
+
+  document.getElementById("feedStatus").textContent =
+    "Connecting to Deriv...";
+
+  document.getElementById("connectBtn").disabled = true;
+
+  derivSocket = new WebSocket(
+    "wss://ws.derivws.com/websockets/v3?app_id=" + appId
+  );
+
+  derivSocket.onopen = function () {
+    document.getElementById("connection").textContent = "CONNECTED";
+    document.getElementById("feedStatus").textContent =
+      "Connected. Receiving live market prices.";
+
+    document.getElementById("disconnectBtn").disabled = false;
+
+    derivSocket.send(JSON.stringify({
+      ticks: "1HZ100V",
+      subscribe: 1
+    }));
+  };
+
+  derivSocket.onmessage = function (event) {
+    const data = JSON.parse(event.data);
+
+    if (data.error) {
+      document.getElementById("feedStatus").textContent =
+        "Deriv error: " + data.error.message;
+      return;
+    }
+
+    if (data.tick && data.tick.quote !== undefined) {
+      const price = Number(data.tick.quote);
+
+      v4LivePrices.push(price);
+
+      if (v4LivePrices.length > 200) {
+        v4LivePrices.shift();
+      }
+
+      updateV4Display(v4LivePrices);
+
+      document.getElementById("price").textContent =
+        price.toFixed(2);
+
+      document.getElementById("feedStatus").textContent =
+        "Live prices received: " + v4LivePrices.length;
+    }
+  };
+
+  derivSocket.onerror = function () {
+    document.getElementById("feedStatus").textContent =
+      "Connection error. Check your internet and try again.";
+  };
+
+  derivSocket.onclose = function () {
+    document.getElementById("connection").textContent =
+      "NOT CONNECTED";
+
+    document.getElementById("feedStatus").textContent =
+      "Connection closed.";
+
+    document.getElementById("connectBtn").disabled = false;
+    document.getElementById("disconnectBtn").disabled = true;
+
+    derivSocket = null;
+  };
+}
+
+function disconnectDeriv() {
+  if (derivSocket) {
+    derivSocket.close();
+  }
+}
+
 </script>
 </body>
 </html>
