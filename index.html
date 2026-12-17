@@ -470,15 +470,15 @@ function connectDeriv() {
     return;
   }
 
-  const appId = "35aw5b1ewGtOPF41XHib8";
+  const
   document.getElementById("feedStatus").textContent =
     "Connecting to Deriv...";
 
   document.getElementById("connectBtn").disabled = true;
 
   derivSocket = new WebSocket(
-    "wss://ws.derivws.com/websockets/v3?app_id=" + appId
-  );
+  "wss://api.derivws.com/trading/v1/options/ws/public"
+);
 
   derivSocket.onopen = function () {
     document.getElementById("connection").textContent = "CONNECTED";
