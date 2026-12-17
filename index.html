@@ -263,6 +263,207 @@ window.JonteV4 = {
   
 let derivSocket = null;
 let v4LivePrices = [];
+ 
+//   if (paperPending) {
+    paperPending.remaining--;
+
+    if (paperPending.remaining <= 0) {
+      let outcome = "TIE";
+
+      if (
+        paperPending.signal === "HIGH" &&
+        price > paperPending.entry
+      ) {
+        outcome = "WIN";
+      } else if (
+        paperPending.signal === "LOW" &&
+        price < paperPending.entry
+      ) {
+        outcome = "WIN";
+      } else if (price !== paperPending.entry) {
+        outcome = "LOSS";===== JONTE PAPER PREDICTION TRACKER =====
+
+const PAPER_RESULTS_KEY = "jontePaperResultsV1";
+
+let paperPending = null;
+let paperResults = [];
+
+try {
+  const savedResults = JSON.parse(
+    localStorage.getItem(PAPER_RESULTS_KEY) || "[]"
+  );
+  if (Array.isArray(savedResults)) {
+    paperResults = savedResults.filter(
+      item =>
+        item &&
+        (item.outcome === "WIN" ||
+         item.outcome === "LOSS" ||
+         item.outcome === "TIE")
+    );
+  }
+} catch (error) {
+  paperResults = [];
+}
+
+function getPaperSignal(result) {
+  if (!result) return "WAIT";
+
+  const possibleSignal =
+    result.signal ||
+    result.direction ||
+    result.prediction ||
+    result.action;
+
+  if (typeof possibleSignal !== "string") return "WAIT";
+
+  const signal = possibleSignal.toUpperCase();
+
+  if (signal.includes("HIGH")) return "HIGH";
+  if (signal.includes("LOW")) return "LOW";
+
+  return "WAIT";
+}
+
+function savePaperResults() {
+  try {
+    localStorage.setItem(
+      PAPER_RESULTS_KEY,
+      JSON.stringify(paperResults)
+    );
+  } catch (error) {
+    console.error("Could not save paper results:", error);
+  }
+}
+
+function updatePaperDisplay() {
+  const wins = paperResults.filter(
+    item => item.outcome === "WIN"
+  ).length;
+
+  const losses = paperResults.filter(
+    item => item.outcome === "LOSS"
+  ).length;
+
+  const ties = paperResults.filter(
+    item => item.outcome === "TIE"
+  ).length;
+
+  document.getElementById("demoWins").textContent = wins;
+  document.getElementById("demoLosses").textContent = losses;
+
+  calculateDemoStakes();
+}
+
+function trackPaperPrediction(price) {
+  // First, evaluate an existing prediction.
+
+      }
+
+      paperResults.push({
+        signal: paperPending.signal,
+        entry: paperPending.entry,
+        exit: price,
+        outcome: outcome,
+        date: new Date().toISOString()
+      });
+
+      savePaperResults();
+      paperPending = null;
+      updatePaperDisplay();
+    }
+
+    return;
+  }
+
+  // Start a new prediction when the analyzer gives HIGH or LOW.
+  const analysis = v4Analyze(v4LivePrices);
+  const signal = getPaperSignal(analysis);
+
+  if (signal === "HIGH" || signal === "LOW") {
+    paperPending = {
+      signal: signal,
+      entry: price,
+      remaining: V4_DURATION_TICKS
+    };
+  }
+}
+
+function calculateDemoStakes() {
+  const resultsBox = document.getElementById("stakeResults");
+  const payoutInput = document.getElementById("payoutRate");
+
+  if (!resultsBox || !payoutInput) return;
+
+  const wins = paperResults.filter(
+    item => item.outcome === "WIN"
+  ).length;
+
+  const losses = paperResults.filter(
+    item => item.outcome === "LOSS"
+  ).length;
+
+  const ties = paperResults.filter(
+    item => item.outcome === "TIE"
+  ).length;
+
+  const payout = Number(payoutInput.value);
+
+  if (!Number.isFinite(payout) || payout < 0 || payout > 100) {
+    resultsBox.textContent =
+      "Enter a payout rate between 0 and 100.";
+    return;
+  }
+
+  const stakes = [1, 2, 5, 10, 20];
+
+  let output = `
+    <div><strong>Completed paper predictions:</strong>
+    ${wins + losses + ties}</div>
+    <div><strong>Wins:</strong> ${wins} |
+    <strong>Losses:</strong> ${losses} |
+    <strong>Ties:</strong> ${ties}</div>
+    <hr>
+    <strong>Estimated net results</strong>
+    <div style="margin-top:10px">
+  `;
+
+  stakes.forEach(stake => {
+    const profit = (wins * stake * payout / 100) -
+                   (losses * stake);
+
+    output += `
+      <div style="padding:8px 0;border-bottom:1px solid #334155">
+        Stake $${stake.toFixed(2)}:
+        <strong style="color:${profit >= 0 ? '#22c55e' : '#ef4444'}">
+          ${profit >= 0 ? "+" : ""}$${profit.toFixed(2)}
+        </strong>
+      </div>
+    `;
+  });
+
+  output += `
+    </div>
+    <div style="margin-top:10px">
+      <small>Assumes the entered payout rate is the profit
+      percentage on winning predictions. Ties are excluded.
+      These are estimates, not actual Deriv payouts.</small>
+    </div>
+  `;
+
+  resultsBox.innerHTML = output;
+}
+
+// Show saved results when the page opens.
+updatePaperDisplay();
+
+// Recalculate when payout rate changes.
+document.getElementById("payoutRate").addEventListener(
+  "input",
+  calculateDemoStakes
+);
+
+// ===== END PAPER PREDICTION TRACKER =====
+ 
 
 function connectDeriv() {
   if (derivSocket && derivSocket.readyState === WebSocket.OPEN) {
@@ -306,6 +507,7 @@ function connectDeriv() {
       const price = Number(data.tick.quote);
 
       v4LivePrices.push(price);
+     trackPaperPrediction(price); 
 
       if (v4LivePrices.length > 200) {
         v4LivePrices.shift();
