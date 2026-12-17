@@ -96,6 +96,34 @@ footer{text-align:center;color:#71839a;font-size:12px;margin:24px 0}
     Indicators: EMA 12/26, Wilder RSI 14, MACD and Bollinger Bands
   </div>
 </div>
+  
+<div class="card">
+  <div class="label">DEMO STAKE COMPARISON</div>
+  <div class="notice">Compare potential results using your actual recorded wins and losses.</div>
+
+  <div class="grid" style="margin-top:12px">
+    <div class="metric">
+      <span class="label">RECORDED WINS</span>
+      <strong id="demoWins">0</strong>
+    </div>
+    <div class="metric">
+      <span class="label">RECORDED LOSSES</span>
+      <strong id="demoLosses">0</strong>
+    </div>
+  </div>
+
+  <div class="label" style="margin-top:18px">PROFIT PAYOUT RATE (%)</div>
+  <input id="payoutRate" type="number" value="95" min="0" max="100"
+    style="width:100%;padding:12px;margin-top:8px;border-radius:8px">
+
+  <div class="label" style="margin-top:18px">STAKE COMPARISON</div>
+  <div id="stakeResults" class="notice" style="margin-top:12px">
+    Waiting for recorded DEMO results.
+  </div>
+
+  <button onclick="calculateDemoStakes()">CALCULATE COMPARISON</button>
+</div>
+
 
 <footer>Jonte AI Analyzer 1 · V4 engine port<br>Signals are analytical outputs, not guaranteed outcomes.</footer>
 
