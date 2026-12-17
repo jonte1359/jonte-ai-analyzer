@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 <title>Jonte AI Analyzer 1</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07111f;color:#f5f7fb;font-family:Arial,sans-serif;padding:18px}
@@ -25,159 +27,222 @@ h1{color:#28d7a0;margin:0 0 7px;font-size:25px}
 .metric strong{display:block;font-size:18px;margin-top:6px}
 button{width:100%;padding:14px;border:0;border-radius:10px;background:#20c997;color:#06131c;font-size:15px;font-weight:700;margin-top:12px}
 button.secondary{background:#263a51;color:#fff}
+button:disabled{opacity:.5}
 .notice{font-size:12px;line-height:1.5;color:#b8c6d8}
 footer{text-align:center;color:#71839a;font-size:12px;margin:24px 0}
+input{font-size:16px}
 </style>
 </head>
+
 <body>
+
 <header>
-  <h1>JONTE AI ANALYZER</h1>
-  <div class="sub">V4 Advanced Signal Engine</div>
+<h1>JONTE AI ANALYZER</h1>
+<div class="sub">V4 Advanced Signal Engine</div>
 </header>
 
 <div class="card">
-  <div class="label">ACCOUNT MODE</div>
-  <div class="value green">DEMO MODE</div>
-  <div class="notice">Real-money trading is not enabled in this build.</div>
+<div class="label">ACCOUNT MODE</div>
+<div class="value green">DEMO MODE</div>
+<div class="notice">Public market data testing. No account login or real-money trading.</div>
 </div>
 
 <div class="card">
-  <div class="label">MARKET</div>
-  <div class="value">Volatility 100 (1s)</div>
-  <div class="muted">Symbol: 1HZ100V</div>
+<div class="label">MARKET</div>
+<div class="value">Volatility 100 (1s)</div>
+<div class="muted">Symbol: 1HZ100V</div>
 </div>
 
 <div class="card signal">
-  <div class="label">V4 SIGNAL</div>
-  <h2 id="signal">WAIT</h2>
-  <div class="label">RULE-BASED SCORE</div>
-  <div class="value" id="confidence">0%</div>
-  <div class="muted" id="reason">Waiting for at least 35 market prices.</div>
-</div>
-
-  <div class="card">
-  <div class="label">DERIV LIVE CONNECTION</div>
-  <button id="connectBtn" onclick="connectDeriv()">CONNECT DEMO</button>
-  <button class="secondary" id="disconnectBtn" onclick="disconnectDeriv()" disabled>DISCONNECT</button>
-  <div class="notice" id="feedStatus">Ready to connect to live market prices.</div>
-  </div><div class="card">
-  <div class="label">MARKET CONNECTION</div>
-  <div class="value yellow" id="connection">NOT CONNECTED</div>
-    <div class="notice">Displays the status of the live Deriv market price feed. No trades are placed.</div>                                                       
+<div class="label">V4 SIGNAL</div>
+<h2 id="signal">WAIT</h2>
+<div class="label">RULE-BASED SCORE</div>
+<div class="value" id="confidence">0%</div>
+<div class="muted" id="reason">Waiting for at least 35 market prices.</div>
 </div>
 
 <div class="card">
-  <div class="label">V4 INDICATORS</div>
-  <div class="grid" style="margin-top:12px">
-    <div class="metric"><span class="label">RSI 14</span><strong id="rsi">—</strong></div>
-    <div class="metric"><span class="label">MACD</span><strong id="macd">—</strong></div>
-    <div class="metric"><span class="label">MOMENTUM UP</span><strong id="up">—</strong></div>
-    <div class="metric"><span class="label">MOMENTUM DOWN</span><strong id="down">—</strong></div>
-    <div class="metric"><span class="label">BOLLINGER UPPER</span><strong id="upper">—</strong></div>
-    <div class="metric"><span class="label">BOLLINGER MIDDLE</span><strong id="middle">—</strong></div>
-    <div class="metric"><span class="label">BOLLINGER LOWER</span><strong id="lower">—</strong></div>
-    <div class="metric"><span class="label">PRICE</span><strong id="price">—</strong></div>
-  </div>
+<div class="label">DERIV LIVE CONNECTION</div>
+<button id="connectBtn" onclick="connectDeriv()">CONNECT LIVE PRICES</button>
+<button class="secondary" id="disconnectBtn" onclick="disconnectDeriv()" disabled>DISCONNECT</button>
+<div class="notice" id="feedStatus">Ready to connect to public Deriv market prices.</div>
 </div>
 
 <div class="card">
-  <div class="label">TRADING CONTROLS</div>
-  <div class="value">MANUAL ONLY</div>
-  <div class="notice">Automatic trading: DISABLED by default. Manual and automatic DEMO/REAL execution will only be added after the signal engine and secure account connection are tested. This version cannot place trades.</div>
+<div class="label">MARKET CONNECTION</div>
+<div class="value yellow" id="connection">NOT CONNECTED</div>
+<div class="notice">Public live price feed. No trades are placed.</div>
 </div>
 
 <div class="card">
-  <div class="label">ENGINE CONFIGURATION</div>
-  <div class="notice">
-    Minimum score: 70%<br>
-    Prediction duration: 5 ticks<br>
-    Momentum period: 7 ticks<br>
-    Minimum history: 35 prices<br>
-    Indicators: EMA 12/26, Wilder RSI 14, MACD and Bollinger Bands
-  </div>
+<div class="label">V4 INDICATORS</div>
+<div class="grid" style="margin-top:12px">
+<div class="metric"><span class="label">RSI 14</span><strong id="rsi">—</strong></div>
+<div class="metric"><span class="label">MACD</span><strong id="macd">—</strong></div>
+<div class="metric"><span class="label">MOMENTUM UP</span><strong id="up">—</strong></div>
+<div class="metric"><span class="label">MOMENTUM DOWN</span><strong id="down">—</strong></div>
+<div class="metric"><span class="label">BOLLINGER UPPER</span><strong id="upper">—</strong></div>
+<div class="metric"><span class="label">BOLLINGER MIDDLE</span><strong id="middle">—</strong></div>
+<div class="metric"><span class="label">BOLLINGER LOWER</span><strong id="lower">—</strong></div>
+<div class="metric"><span class="label">PRICE</span><strong id="price">—</strong></div>
 </div>
-  
+</div>
+
 <div class="card">
-  <div class="label">DEMO STAKE COMPARISON</div>
-  <div class="notice">Compare potential results using your actual recorded wins and losses.</div>
-
-  <div class="grid" style="margin-top:12px">
-    <div class="metric">
-      <span class="label">RECORDED WINS</span>
-      <strong id="demoWins">0</strong>
-    </div>
-    <div class="metric">
-      <span class="label">RECORDED LOSSES</span>
-      <strong id="demoLosses">0</strong>
-    </div>
-  </div>
-
-  <div class="label" style="margin-top:18px">PROFIT PAYOUT RATE (%)</div>
-  <input id="payoutRate" type="number" value="95" min="0" max="100"
-    style="width:100%;padding:12px;margin-top:8px;border-radius:8px">
-
-  <div class="label" style="margin-top:18px">STAKE COMPARISON</div>
-  <div id="stakeResults" class="notice" style="margin-top:12px">
-    Waiting for recorded DEMO results.
-  </div>
-
-  <button onclick="calculateDemoStakes()">CALCULATE COMPARISON</button>
+<div class="label">TRADING CONTROLS</div>
+<div class="value">MANUAL ONLY</div>
+<div class="notice">
+Automatic trading: DISABLED.<br>
+No trades, purchases or account transactions can be made by this version.
+</div>
 </div>
 
+<div class="card">
+<div class="label">ENGINE CONFIGURATION</div>
+<div class="notice">
+Minimum score: 70%<br>
+Prediction duration: 5 ticks<br>
+Momentum period: 7 ticks<br>
+Minimum history: 35 prices<br>
+Indicators: EMA 12/26, Wilder RSI 14, MACD and Bollinger Bands
+</div>
+</div>
 
-<footer>Jonte AI Analyzer 1 · V4 engine port<br>Signals are analytical outputs, not guaranteed outcomes.</footer>
+<div class="card">
+<div class="label">DEMO PAPER PREDICTION RESULTS</div>
+<div class="notice">Records simulated prediction outcomes only. These are not actual Deriv trades.</div>
+
+<div class="grid" style="margin-top:12px">
+<div class="metric">
+<span class="label">RECORDED WINS</span>
+<strong id="demoWins">0</strong>
+</div>
+<div class="metric">
+<span class="label">RECORDED LOSSES</span>
+<strong id="demoLosses">0</strong>
+</div>
+</div>
+
+<div class="label" style="margin-top:18px">PROFIT PAYOUT RATE (%)</div>
+<input id="payoutRate" type="number" value="95" min="0" max="100"
+style="width:100%;padding:12px;margin-top:8px;border-radius:8px">
+
+<div class="label" style="margin-top:18px">STAKE COMPARISON</div>
+<div id="stakeResults" class="notice" style="margin-top:12px">
+Waiting for recorded predictions.
+</div>
+
+<button onclick="calculateDemoStakes()">CALCULATE COMPARISON</button>
+<button class="secondary" onclick="clearPaperResults()">RESET PAPER RESULTS</button>
+</div>
+
+<footer>
+Jonte AI Analyzer 1 · V4 engine<br>
+Signals are analytical outputs, not guaranteed outcomes.
+</footer>
 
 <script>
 "use strict";
 
-// JavaScript port of the user's supplied Jonte V4 signal logic.
-// This function does not connect to an account or execute trades.
+// ====================================
+// JONTE AI ANALYZER V4 SETTINGS
+// ====================================
+
 const V4_MIN_CONFIDENCE = 70;
 const V4_DURATION_TICKS = 5;
 const V4_MOMENTUM_PERIOD = 7;
+const MARKET_SYMBOL = "1HZ100V";
+
+let derivSocket = null;
+let v4LivePrices = [];
+let paperPending = null;
+let paperResults = [];
+
+const PAPER_RESULTS_KEY = "jontePaperResultsV1";
+
+// ====================================
+// V4 ANALYSIS ENGINE
+// ====================================
 
 function v4Analyze(values) {
+
   values = Array.from(values, Number);
-  if (values.length < 35 || values.some(v => !Number.isFinite(v))) {
-    return { direction: "WAIT", score: 0, indicators: { Reason: "Collecting prices" } };
+
+  if (
+    values.length < 35 ||
+    values.some(v => !Number.isFinite(v))
+  ) {
+    return {
+      direction: "WAIT",
+      score: 0,
+      indicators: {Reason: "Collecting prices"}
+    };
   }
 
   function calculateEma(data, period) {
-    let ema = data.slice(0, period).reduce((a,b) => a+b, 0) / period;
+
+    let ema = data.slice(0, period)
+      .reduce((a,b) => a+b, 0) / period;
+
     const alpha = 2 / (period + 1);
+
     for (let i = period; i < data.length; i++) {
-      ema = alpha * data[i] + (1 - alpha) * ema;
+      ema = alpha * data[i] + (1-alpha) * ema;
     }
+
     return ema;
   }
 
   const price = values[values.length - 1];
   const recent = values.slice(-20);
+
   const middle = recent.reduce((a,b) => a+b, 0) / 20;
-  const variance = recent.reduce((sum,x) => sum + (x-middle)**2, 0) / 20;
+
+  const variance = recent.reduce(
+    (sum,x) => sum + (x-middle)**2, 0
+  ) / 20;
+
   const deviation = Math.sqrt(variance);
+
   const upper = middle + 2 * deviation;
   const lower = middle - 2 * deviation;
 
-  const macd = calculateEma(values, 12) - calculateEma(values, 26);
+  const macd =
+    calculateEma(values, 12) -
+    calculateEma(values, 26);
 
   const changes = [];
-  for (let i = 1; i < values.length; i++) changes.push(values[i] - values[i-1]);
+
+  for (let i = 1; i < values.length; i++) {
+    changes.push(values[i] - values[i-1]);
+  }
+
   const gains = changes.map(x => Math.max(x, 0));
   const losses = changes.map(x => Math.max(-x, 0));
 
-  let avgGain = gains.slice(0,14).reduce((a,b)=>a+b,0) / 14;
-  let avgLoss = losses.slice(0,14).reduce((a,b)=>a+b,0) / 14;
+  let avgGain =
+    gains.slice(0,14).reduce((a,b) => a+b, 0) / 14;
+
+  let avgLoss =
+    losses.slice(0,14).reduce((a,b) => a+b, 0) / 14;
+
   for (let i = 14; i < changes.length; i++) {
+
     avgGain = (avgGain * 13 + gains[i]) / 14;
     avgLoss = (avgLoss * 13 + losses[i]) / 14;
+
   }
 
   let rsi;
-  if (avgLoss === 0) rsi = avgGain > 0 ? 100 : 50;
-  else rsi = 100 - (100 / (1 + avgGain / avgLoss));
+
+  if (avgLoss === 0) {
+    rsi = avgGain > 0 ? 100 : 50;
+  } else {
+    rsi = 100 - (100 / (1 + avgGain / avgLoss));
+  }
 
   const momentum = changes.slice(-V4_MOMENTUM_PERIOD);
+
   const up = momentum.filter(x => x > 0).length;
   const down = momentum.filter(x => x < 0).length;
 
@@ -188,6 +253,7 @@ function v4Analyze(values) {
     price < upper,
     up >= 4
   ];
+
   const lowChecks = [
     macd < 0,
     price < middle,
@@ -198,23 +264,37 @@ function v4Analyze(values) {
 
   const highScore = highChecks.filter(Boolean).length;
   const lowScore = lowChecks.filter(Boolean).length;
+
   let direction = "WAIT";
   let score = 0;
+
   const reasons = [];
 
   if (highScore >= 4 && macd > 0 && up >= 4) {
+
     direction = "HIGH";
     score = Math.min(90, 55 + highScore * 8);
+
   } else if (lowScore >= 4 && macd < 0 && down >= 4) {
+
     direction = "LOW";
     score = Math.min(90, 55 + lowScore * 8);
+
   } else {
+
     if (macd === 0) reasons.push("MACD neutral");
-    if (up < 4 && down < 4) reasons.push("Weak momentum");
-    if (highScore < 4 && lowScore < 4) reasons.push("Insufficient indicator agreement");
+
+    if (up < 4 && down < 4) {
+      reasons.push("Weak momentum");
+    }
+
+    if (highScore < 4 && lowScore < 4) {
+      reasons.push("Insufficient indicator agreement");
+    }
   }
 
   const indicators = {
+
     RSI: Number(rsi.toFixed(2)),
     MACD: Number(macd.toFixed(5)),
     "Momentum Up": up,
@@ -224,118 +304,114 @@ function v4Analyze(values) {
     Lower: Number(lower.toFixed(2)),
     "High Score": highScore,
     "Low Score": lowScore,
-    Reason: reasons.length ? reasons.join(", ") : "Conditions aligned"
+
+    Reason: reasons.length
+      ? reasons.join(", ")
+      : "Conditions aligned"
+
   };
 
-  if (score < V4_MIN_CONFIDENCE) return { direction: "WAIT", score: 0, indicators };
-  return { direction, score, indicators };
+  if (score < V4_MIN_CONFIDENCE) {
+    return {direction:"WAIT", score:0, indicators};
+  }
+
+  return {direction, score, indicators};
 }
 
-// Called by the live tick handler when the Deriv feed is integrated.
+// ====================================
+// UPDATE ANALYZER DISPLAY
+// ====================================
+
 function updateV4Display(prices) {
+
   const result = v4Analyze(prices);
-  const last = prices.length ? Number(prices[prices.length - 1]) : null;
-  document.getElementById("signal").textContent = result.direction;
-  document.getElementById("confidence").textContent = result.score + "%";
-  document.getElementById("reason").textContent = result.indicators.Reason || "Collecting prices";
+
+  const last = prices.length
+    ? Number(prices[prices.length - 1])
+    : null;
+
+  document.getElementById("signal").textContent =
+    result.direction;
+
+  document.getElementById("confidence").textContent =
+    result.score + "%";
+
+  document.getElementById("reason").textContent =
+    result.indicators.Reason || "Collecting prices";
+
   const ids = {
-    rsi: "RSI", macd: "MACD", up: "Momentum Up", down: "Momentum Down",
-    upper: "Upper", middle: "Middle", lower: "Lower"
+    rsi: "RSI",
+    macd: "MACD",
+    up: "Momentum Up",
+    down: "Momentum Down",
+    upper: "Upper",
+    middle: "Middle",
+    lower: "Lower"
   };
+
   for (const [id,key] of Object.entries(ids)) {
+
     document.getElementById(id).textContent =
-      result.indicators[key] === undefined ? "—" : result.indicators[key];
+      result.indicators[key] === undefined
+        ? "—"
+        : result.indicators[key];
+
   }
-  document.getElementById("price").textContent = last === null ? "—" : last;
+
+  document.getElementById("price").textContent =
+    last === null ? "—" : last.toFixed(2);
+
   return result;
 }
 
-// Expose only the analysis functions for the next integration step.
-window.JonteV4 = {
-  analyze: v4Analyze,
-  updateDisplay: updateV4Display,
-  settings: {
-    minConfidence: V4_MIN_CONFIDENCE,
-    durationTicks: V4_DURATION_TICKS,
-    momentumPeriod: V4_MOMENTUM_PERIOD
-  }
-};
-  
-let derivSocket = null;
-let v4LivePrices = [];
- 
-//   if (paperPending) {
-    paperPending.remaining--;
+// ====================================
+// PAPER PREDICTION TRACKER
+// ====================================
 
-    if (paperPending.remaining <= 0) {
-      let outcome = "TIE";
+function loadPaperResults() {
 
-      if (
-        paperPending.signal === "HIGH" &&
-        price > paperPending.entry
-      ) {
-        outcome = "WIN";
-      } else if (
-        paperPending.signal === "LOW" &&
-        price < paperPending.entry
-      ) {
-        outcome = "WIN";
-      } else if (price !== paperPending.entry) {
-        outcome = "LOSS";===== JONTE PAPER PREDICTION TRACKER =====
+  try {
 
-const PAPER_RESULTS_KEY = "jontePaperResultsV1";
-
-let paperPending = null;
-let paperResults = [];
-
-try {
-  const savedResults = JSON.parse(
-    localStorage.getItem(PAPER_RESULTS_KEY) || "[]"
-  );
-  if (Array.isArray(savedResults)) {
-    paperResults = savedResults.filter(
-      item =>
-        item &&
-        (item.outcome === "WIN" ||
-         item.outcome === "LOSS" ||
-         item.outcome === "TIE")
+    const saved = JSON.parse(
+      localStorage.getItem(PAPER_RESULTS_KEY) || "[]"
     );
+
+    if (Array.isArray(saved)) {
+
+      paperResults = saved.filter(item =>
+        item &&
+        ["WIN","LOSS","TIE"].includes(item.outcome)
+      );
+
+    }
+
+  } catch (error) {
+
+    paperResults = [];
+
   }
-} catch (error) {
-  paperResults = [];
-}
 
-function getPaperSignal(result) {
-  if (!result) return "WAIT";
-
-  const possibleSignal =
-    result.signal ||
-    result.direction ||
-    result.prediction ||
-    result.action;
-
-  if (typeof possibleSignal !== "string") return "WAIT";
-
-  const signal = possibleSignal.toUpperCase();
-
-  if (signal.includes("HIGH")) return "HIGH";
-  if (signal.includes("LOW")) return "LOW";
-
-  return "WAIT";
 }
 
 function savePaperResults() {
+
   try {
+
     localStorage.setItem(
       PAPER_RESULTS_KEY,
       JSON.stringify(paperResults)
     );
+
   } catch (error) {
+
     console.error("Could not save paper results:", error);
+
   }
+
 }
 
 function updatePaperDisplay() {
+
   const wins = paperResults.filter(
     item => item.outcome === "WIN"
   ).length;
@@ -344,53 +420,99 @@ function updatePaperDisplay() {
     item => item.outcome === "LOSS"
   ).length;
 
-  const ties = paperResults.filter(
-    item => item.outcome === "TIE"
-  ).length;
-
   document.getElementById("demoWins").textContent = wins;
   document.getElementById("demoLosses").textContent = losses;
 
   calculateDemoStakes();
+
 }
 
 function trackPaperPrediction(price) {
-  // First, evaluate an existing prediction.
+
+  // Evaluate an existing prediction first.
+
+  if (paperPending) {
+
+    paperPending.remaining--;
+
+    if (paperPending.remaining <= 0) {
+
+      let outcome = "TIE";
+
+      if (
+        paperPending.signal === "HIGH" &&
+        price > paperPending.entry
+      ) {
+
+        outcome = "WIN";
+
+      } else if (
+        paperPending.signal === "LOW" &&
+        price < paperPending.entry
+      ) {
+
+        outcome = "WIN";
+
+      } else if (price !== paperPending.entry) {
+
+        outcome = "LOSS";
 
       }
 
       paperResults.push({
+
         signal: paperPending.signal,
         entry: paperPending.entry,
         exit: price,
         outcome: outcome,
         date: new Date().toISOString()
+
       });
 
       savePaperResults();
+
       paperPending = null;
+
       updatePaperDisplay();
+
     }
 
     return;
+
   }
 
-  // Start a new prediction when the analyzer gives HIGH or LOW.
-  const analysis = v4Analyze(v4LivePrices);
-  const signal = getPaperSignal(analysis);
+  // Start a new paper prediction only when there is no pending one.
 
-  if (signal === "HIGH" || signal === "LOW") {
+  const analysis = v4Analyze(v4LivePrices);
+
+  if (
+    analysis.direction === "HIGH" ||
+    analysis.direction === "LOW"
+  ) {
+
     paperPending = {
-      signal: signal,
+
+      signal: analysis.direction,
       entry: price,
       remaining: V4_DURATION_TICKS
+
     };
+
   }
+
 }
 
+// ====================================
+// STAKE COMPARISON
+// ====================================
+
 function calculateDemoStakes() {
-  const resultsBox = document.getElementById("stakeResults");
-  const payoutInput = document.getElementById("payoutRate");
+
+  const resultsBox =
+    document.getElementById("stakeResults");
+
+  const payoutInput =
+    document.getElementById("payoutRate");
 
   if (!resultsBox || !payoutInput) return;
 
@@ -408,105 +530,190 @@ function calculateDemoStakes() {
 
   const payout = Number(payoutInput.value);
 
-  if (!Number.isFinite(payout) || payout < 0 || payout > 100) {
+  if (
+    !Number.isFinite(payout) ||
+    payout < 0 ||
+    payout > 100
+  ) {
+
     resultsBox.textContent =
       "Enter a payout rate between 0 and 100.";
+
     return;
+
   }
 
-  const stakes = [1, 2, 5, 10, 20];
+  const stakes = [1,2,5,10,20];
 
   let output = `
     <div><strong>Completed paper predictions:</strong>
     ${wins + losses + ties}</div>
+
     <div><strong>Wins:</strong> ${wins} |
     <strong>Losses:</strong> ${losses} |
     <strong>Ties:</strong> ${ties}</div>
+
     <hr>
+
     <strong>Estimated net results</strong>
     <div style="margin-top:10px">
   `;
 
   stakes.forEach(stake => {
-    const profit = (wins * stake * payout / 100) -
-                   (losses * stake);
+
+    const profit =
+      (wins * stake * payout / 100) -
+      (losses * stake);
 
     output += `
       <div style="padding:8px 0;border-bottom:1px solid #334155">
         Stake $${stake.toFixed(2)}:
+
         <strong style="color:${profit >= 0 ? '#22c55e' : '#ef4444'}">
           ${profit >= 0 ? "+" : ""}$${profit.toFixed(2)}
         </strong>
       </div>
     `;
+
   });
 
   output += `
     </div>
+
     <div style="margin-top:10px">
-      <small>Assumes the entered payout rate is the profit
-      percentage on winning predictions. Ties are excluded.
-      These are estimates, not actual Deriv payouts.</small>
+      <small>
+        Assumes the entered payout rate is the profit
+        percentage on winning predictions. Ties are excluded.
+        These are estimates, not actual Deriv payouts.
+      </small>
     </div>
   `;
 
   resultsBox.innerHTML = output;
+
 }
 
-// Show saved results when the page opens.
-updatePaperDisplay();
+function clearPaperResults() {
 
-// Recalculate when payout rate changes.
-document.getElementById("payoutRate").addEventListener(
-  "input",
-  calculateDemoStakes
-);
-
-// ===== END PAPER PREDICTION TRACKER =====
- 
-
-function connectDeriv() {
-  if (derivSocket && derivSocket.readyState === WebSocket.OPEN) {
+  if (!confirm("Delete all saved paper prediction results?")) {
     return;
   }
 
+  paperResults = [];
+  paperPending = null;
 
-  document.getElementById("feedStatus").textContent =
-    "Connecting to Deriv...";
+  savePaperResults();
+  updatePaperDisplay();
 
-  document.getElementById("connectBtn").disabled = true;
+}
 
-  derivSocket = new WebSocket(
-  "wss://api.derivws.com/trading/v1/options/ws/public"
-);
+// ====================================
+// DERIV PUBLIC LIVE PRICE CONNECTION
+// ====================================
 
-  derivSocket.onopen = function () {
-    document.getElementById("connection").textContent = "CONNECTED";
-    document.getElementById("feedStatus").textContent =
-      "Connected. Receiving live market prices.";
+function connectDeriv() {
 
-    document.getElementById("disconnectBtn").disabled = false;
+  if (
+    derivSocket &&
+    (
+      derivSocket.readyState === WebSocket.OPEN ||
+      derivSocket.readyState === WebSocket.CONNECTING
+    )
+  ) {
+    return;
+  }
 
-    derivSocket.send(JSON.stringify({
-      ticks: "1HZ100V",
+  const status =
+    document.getElementById("feedStatus");
+
+  const connection =
+    document.getElementById("connection");
+
+  const connectBtn =
+    document.getElementById("connectBtn");
+
+  const disconnectBtn =
+    document.getElementById("disconnectBtn");
+
+  status.textContent = "Connecting to Deriv public market data...";
+
+  connection.textContent = "CONNECTING";
+
+  connectBtn.disabled = true;
+
+  // Public read-only endpoint.
+  // No UUID, API token or account authentication is required.
+
+  const ws = new WebSocket(
+    "wss://api.derivws.com/trading/v1/options/ws/public"
+  );
+
+  derivSocket = ws;
+
+  ws.onopen = function() {
+
+    if (derivSocket !== ws) return;
+
+    connection.textContent = "CONNECTED";
+    connection.className = "value green";
+
+    status.textContent =
+      "Connected. Requesting live Volatility 100 prices...";
+
+    disconnectBtn.disabled = false;
+
+    ws.send(JSON.stringify({
+
+      ticks: MARKET_SYMBOL,
       subscribe: 1
+
     }));
+
   };
 
-  derivSocket.onmessage = function (event) {
-    const data = JSON.parse(event.data);
+  ws.onmessage = function(event) {
 
-    if (data.error) {
-      document.getElementById("feedStatus").textContent =
-        "Deriv error: " + data.error.message;
+    if (derivSocket !== ws) return;
+
+    let data;
+
+    try {
+
+      data = JSON.parse(event.data);
+
+    } catch (error) {
+
+      status.textContent =
+        "Received an unreadable server response.";
+
       return;
+
     }
 
-    if (data.tick && data.tick.quote !== undefined) {
+    if (data.error || data.errors) {
+
+      const message =
+        data.error?.message ||
+        data.errors?.[0]?.message ||
+        "Unknown Deriv error";
+
+      status.textContent =
+        "Deriv error: " + message;
+
+      return;
+
+    }
+
+    if (
+      data.tick &&
+      data.tick.quote !== undefined
+    ) {
+
       const price = Number(data.tick.quote);
 
+      if (!Number.isFinite(price)) return;
+
       v4LivePrices.push(price);
-     trackPaperPrediction(price); 
 
       if (v4LivePrices.length > 200) {
         v4LivePrices.shift();
@@ -514,38 +721,114 @@ function connectDeriv() {
 
       updateV4Display(v4LivePrices);
 
-      document.getElementById("price").textContent =
-        price.toFixed(2);
+      trackPaperPrediction(price);
 
-      document.getElementById("feedStatus").textContent =
+      status.textContent =
         "Live prices received: " + v4LivePrices.length;
+
+      if (v4LivePrices.length < 35) {
+
+        document.getElementById("reason").textContent =
+          "Collecting prices: " +
+          v4LivePrices.length +
+          "/35";
+
+      }
+
     }
+
   };
 
-  derivSocket.onerror = function () {
-    document.getElementById("feedStatus").textContent =
-      "Connection error. Check your internet and try again.";
+  ws.onerror = function() {
+
+    if (derivSocket !== ws) return;
+
+    status.textContent =
+      "Connection error. Check internet or Deriv service.";
+
   };
 
-  derivSocket.onclose = function () {
+  ws.onclose = function(event) {
+
+    if (derivSocket !== ws) return;
+
+    derivSocket = null;
+
+    connection.textContent = "NOT CONNECTED";
+    connection.className = "value yellow";
+
+    connectBtn.disabled = false;
+    disconnectBtn.disabled = true;
+
+    status.textContent =
+      "Connection closed. Code: " + event.code +
+      ". Press CONNECT LIVE PRICES to retry.";
+
+  };
+
+}
+
+// ====================================
+// DISCONNECT
+// ====================================
+
+function disconnectDeriv() {
+
+  if (derivSocket) {
+
+    const ws = derivSocket;
+
+    derivSocket = null;
+
+    ws.close();
+
     document.getElementById("connection").textContent =
       "NOT CONNECTED";
 
+    document.getElementById("connection").className =
+      "value yellow";
+
     document.getElementById("feedStatus").textContent =
-      "Connection closed.";
+      "Disconnected by user.";
 
     document.getElementById("connectBtn").disabled = false;
+
     document.getElementById("disconnectBtn").disabled = true;
 
-    derivSocket = null;
-  };
+  }
+
 }
 
-function disconnectDeriv() {
-  if (derivSocket) {
-    derivSocket.close();
+// ====================================
+// INITIALIZE APPLICATION
+// ====================================
+
+loadPaperResults();
+
+updatePaperDisplay();
+
+document.getElementById("payoutRate").addEventListener(
+  "input",
+  calculateDemoStakes
+);
+
+// Expose analyzer functions for testing.
+
+window.JonteV4 = {
+
+  analyze: v4Analyze,
+
+  updateDisplay: updateV4Display,
+
+  settings: {
+
+    minConfidence: V4_MIN_CONFIDENCE,
+    durationTicks: V4_DURATION_TICKS,
+    momentumPeriod: V4_MOMENTUM_PERIOD
+
   }
-}
+
+};
 
 </script>
 </body>
