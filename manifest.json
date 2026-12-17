@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Jonte AI Analyzer 1",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Jonte AI",
+  "start_url": "/",
+  "theme_color": "#07111f",
+  "description": "Live Deriv market analysis with AI-powered HIGH, LOW and WAIT signals. Demo testing mode with automatic trading disabled."
+}
